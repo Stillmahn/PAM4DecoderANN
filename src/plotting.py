@@ -62,3 +62,61 @@ def plot_distribution(X, y, *, channel="LCD", comparison=None):
 
     fig.tight_layout()
     plt.show()
+
+def plot_ffe_weights(weights):
+
+    n_taps = len(weights)
+    n = range(-(n_taps // 2), n_taps // 2 + 1)
+
+    plt.figure(figsize=(8, 4))
+    plt.stem(n, weights.detach().cpu().numpy())
+    plt.xlabel("Tap Index")
+    plt.ylabel("Weight")
+    plt.title("FFE Tap Coefficients")
+    plt.grid()
+    plt.tight_layout()
+    plt.show()
+
+def plot_equalized(X, y, y_pred, start=100, n_symbols=50):
+
+    end = start + n_symbols
+    n = range(start, end)
+
+    # Extract the centre sample before equalization
+    rx = X[:, X.shape[1] // 2]
+
+    plt.figure(figsize=(14, 5))
+
+    # Original transmitted symbols
+    plt.step(n, y[start:end], where="mid",
+             color="black", label="Transmitted")
+
+    # Received signal before equalization
+    plt.plot(n, rx[start:end], ".--",
+             color="red", alpha=0.6,
+             label="Before FFE")
+
+    # Received signal after equalization
+    plt.plot(n, y_pred[start:end], "o-",
+             color="blue", markersize=3,
+             label="After FFE")
+
+    plt.xlabel("Symbol Index")
+    plt.ylabel("Normalized Amplitude")
+    plt.title("PAM4 Signal Before and After FFE Equalization")
+    # Calculate decision thresholds from PAM4 alphabet
+    levels = y.unique().sort().values
+    thresholds = (levels[:-1] + levels[1:]) / 2
+
+    for threshold in thresholds:
+        plt.axhline(
+            y=threshold.item(),
+            color="gray",
+            linestyle="--",
+            linewidth=1,
+            alpha=0.8
+        )
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.show()

@@ -34,3 +34,22 @@ print("LCD training:", X_train.shape, y_train.shape)
 print("SSMF comparison:", X_ssmf.shape, y_ssmf.shape)
 print("LCD validation:", X_val.shape, y_val.shape)
 print("LCD test:", X_test.shape, y_test.shape)
+
+#ffe training
+
+from src.ffe import train_ffe, apply_ffe
+
+weights, bias = train_ffe(X_train, y_train)
+
+print("FFE weights:", weights)
+print("FFE bias:", bias)
+
+y_pred = apply_ffe(X_val, weights, bias)
+
+from src.plotting import plot_ffe_weights, plot_equalized
+plot_ffe_weights(weights)
+plot_equalized(X_val, y_val, y_pred)
+
+mse = ((y_pred - y_val)**2).mean()
+
+print("FFE Validation MSE:", mse.item())
