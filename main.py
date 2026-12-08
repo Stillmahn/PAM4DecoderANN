@@ -50,6 +50,23 @@ from src.plotting import plot_ffe_weights, plot_equalized
 plot_ffe_weights(weights)
 plot_equalized(X_val, y_val, y_pred)
 
-mse = ((y_pred - y_val)**2).mean()
 
-print("FFE Validation MSE:", mse.item())
+# Extract only the centre tap
+X_train_single = X_train[:, 4:5]
+X_val_single = X_val[:, 4:5]
+
+# Train single-tap FFE
+w_single, b_single = train_ffe(
+    X_train_single, y_train
+)
+
+# Apply single-tap FFE
+y_pred_single = apply_ffe(
+    X_val_single, w_single, b_single
+)
+
+mse_single = ((y_pred_single - y_val)**2).mean()
+mse_ffe = ((y_pred - y_val)**2).mean()
+
+print("1-tap FFE MSE:", mse_single.item())
+print("9-tap FFE MSE:", mse_ffe.item())
