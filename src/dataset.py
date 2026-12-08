@@ -2,7 +2,7 @@ from IMDD import IMDDModel, LCDParams
 import config
 
 def generate_dataset(n_symbols, seed, noise_power_db = config.NOISE_POWER_DB):
-    params = LCDParams(
+    params = Params(
         N=n_symbols,
         n_taps = config.N_TAPS,
         noise_power_db=noise_power_db
