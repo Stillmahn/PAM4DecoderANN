@@ -65,8 +65,10 @@ y_pred_single = apply_ffe(
     X_val_single, w_single, b_single
 )
 
-mse_single = ((y_pred_single - y_val)**2).mean()
-mse_ffe = ((y_pred - y_val)**2).mean()
+from src.metrics import calculate_mse, calculate_ser, calculate_ber
 
-print("1-tap FFE MSE:", mse_single.item())
-print("9-tap FFE MSE:", mse_ffe.item())
+print("9-tap FFE Validation Results")
+
+print("MSE:", calculate_mse(y_val, y_pred))
+print("SER:", calculate_ser(y_val, y_pred))
+print("BER:", calculate_ber(y_val, y_pred))
