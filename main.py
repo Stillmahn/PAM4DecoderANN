@@ -72,3 +72,28 @@ print("9-tap FFE Validation Results")
 print("MSE:", calculate_mse(y_val, y_pred))
 print("SER:", calculate_ser(y_val, y_pred))
 print("BER:", calculate_ber(y_val, y_pred))
+
+#NEURAL NETWORK TIME
+from src.mlp import MLP
+import torch
+
+#seed allows for reproduceable training every time i play it
+torch.manual_seed(42)
+
+model = MLP()
+
+print(model)
+print(model.hidden.weight)
+print(model.hidden.bias)
+print(model.output.weight)
+print(model.output.bias)
+n_parameters = sum(
+    p.numel() for p in model.parameters()
+)
+
+print("Trainable parameters:", n_parameters)
+x = X_train[100].float()
+prediction = model(x)
+print("ANN input:", x)
+print("ANN output:", prediction)
+print("Desired output:", y_train[100])
