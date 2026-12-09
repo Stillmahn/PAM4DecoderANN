@@ -97,3 +97,26 @@ prediction = model(x)
 print("ANN input:", x)
 print("ANN output:", prediction)
 print("Desired output:", y_train[100])
+
+#normalize the data for efficiency snd avoiding vanishing gradient
+
+mean = X_train.mean(dim=0)
+std = X_train.std(dim=0)
+
+X_train_norm = ((X_train - mean) / std).float()
+X_val_norm = ((X_val - mean) / std).float()
+X_test_norm = ((X_test - mean) / std).float()
+
+print("Original mean:", X_train.mean(dim=0))
+print("Original std:", X_train.std(dim=0))
+print("Normalized mean:", X_train_norm.mean(dim=0))
+print("Normalized std:", X_train_norm.std(dim=0))
+
+
+#comparing between normalized and original
+
+torch.manual_seed(42)
+model_raw = MLP()
+
+torch.manual_seed(42)
+model_norm = MLP()
