@@ -117,6 +117,31 @@ print("Normalized std:", X_train_norm.std(dim=0))
 
 torch.manual_seed(42)
 model_raw = MLP()
-
 torch.manual_seed(42)
 model_norm = MLP()
+#TRAIN BOTH
+from src.train import train_mlp
+torch.manual_seed(42)
+train_raw, val_raw = train_mlp(
+    model_raw,
+    X_train.float(),
+    y_train,
+    X_val.float(),
+    y_val
+)
+
+torch.manual_seed(42)
+train_norm, val_norm = train_mlp(
+    model_norm,
+    X_train_norm,
+    y_train,
+    X_val_norm,
+    y_val
+)
+from src.plotting import plot_normalization_comparison
+
+plot_normalization_comparison(
+    train_raw, val_raw,
+    train_norm, val_norm,
+    ffe_mse=0.16111022233963013
+)

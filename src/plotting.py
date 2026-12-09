@@ -1,3 +1,5 @@
+"""DISCLAIMER: ALL PLOTTING DONE BY CHATGPT"""
+
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -88,18 +90,13 @@ def plot_equalized(X, y, y_pred, start=100, n_symbols=50):
     plt.figure(figsize=(14, 5))
 
     # Original transmitted symbols
-    plt.step(n, y[start:end], where="mid",
-             color="black", label="Transmitted")
+    plt.step(n, y[start:end], where="mid", color="black", label="Transmitted")
 
     # Received signal before equalization
-    plt.plot(n, rx[start:end], ".--",
-             color="red", alpha=0.6,
-             label="Before FFE")
+    plt.plot(n, rx[start:end], ".--", color="red", alpha=0.6,label="Before FFE")
 
     # Received signal after equalization
-    plt.plot(n, y_pred[start:end], "o-",
-             color="blue", markersize=3,
-             label="After FFE")
+    plt.plot(n, y_pred[start:end], "o-", color="blue", markersize=3, label="After FFE")
 
     plt.xlabel("Symbol Index")
     plt.ylabel("Normalized Amplitude")
@@ -116,6 +113,58 @@ def plot_equalized(X, y, y_pred, start=100, n_symbols=50):
             linewidth=1,
             alpha=0.8
         )
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.show()
+
+def plot_learning_curve(train_history, val_history):
+
+    epochs = range(1, len(train_history) + 1)
+    plt.figure(figsize=(10, 5))
+    plt.semilogy(epochs, train_history, label="Training MSE")
+    plt.semilogy(epochs, val_history, label="Validation MSE")
+    plt.axhline(0.16111022, linestyle="--", color="black", label="9-tap FFE baseline")
+    plt.xlabel("Epoch")
+    plt.ylabel("MSE")
+    plt.title("MLP Training and Validation Error")
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.show()
+
+def plot_normalization_comparison(
+        train_raw, val_raw,
+        train_norm, val_norm,
+        ffe_mse):
+
+    epochs = range(1, len(train_raw) + 1)
+
+    plt.figure(figsize=(10, 6))
+
+    plt.semilogy(epochs, train_raw,
+                 color="red", linestyle="--",
+                 label="Raw - Training")
+
+    plt.semilogy(epochs, val_raw,
+                 color="red",
+                 label="Raw - Validation")
+
+    plt.semilogy(epochs, train_norm,
+                 color="blue", linestyle="--",
+                 label="Normalized - Training")
+
+    plt.semilogy(epochs, val_norm,
+                 color="blue",
+                 label="Normalized - Validation")
+
+    plt.axhline(ffe_mse, color="black",
+                linestyle=":",
+                label="9-tap FFE")
+
+    plt.xlabel("Epoch")
+    plt.ylabel("MSE")
+    plt.title("Effect of Input Normalization on MLP Training")
     plt.legend()
     plt.grid()
     plt.tight_layout()
