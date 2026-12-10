@@ -68,7 +68,6 @@ y_pred_single = apply_ffe(
 from src.metrics import calculate_mse, calculate_ser, calculate_ber
 
 print("9-tap FFE Validation Results")
-
 print("MSE:", calculate_mse(y_val, y_pred))
 print("SER:", calculate_ser(y_val, y_pred))
 print("BER:", calculate_ber(y_val, y_pred))
@@ -78,25 +77,6 @@ from src.mlp import MLP
 import torch
 
 #seed allows for reproduceable training every time i play it
-torch.manual_seed(42)
-
-model = MLP()
-
-print(model)
-print(model.hidden.weight)
-print(model.hidden.bias)
-print(model.output.weight)
-print(model.output.bias)
-n_parameters = sum(
-    p.numel() for p in model.parameters()
-)
-
-print("Trainable parameters:", n_parameters)
-x = X_train[100].float()
-prediction = model(x)
-print("ANN input:", x)
-print("ANN output:", prediction)
-print("Desired output:", y_train[100])
 
 #normalize the data for efficiency snd avoiding vanishing gradient
 
@@ -107,12 +87,6 @@ X_train_norm = ((X_train - mean) / std).float()
 X_val_norm = ((X_val - mean) / std).float()
 X_test_norm = ((X_test - mean) / std).float()
 
-print("Original mean:", X_train.mean(dim=0))
-print("Original std:", X_train.std(dim=0))
-print("Normalized mean:", X_train_norm.mean(dim=0))
-print("Normalized std:", X_train_norm.std(dim=0))
-
-
 #comparing between normalized and original
 
 torch.manual_seed(42)
@@ -122,7 +96,8 @@ model_norm = MLP()
 #TRAIN BOTH
 from src.train import train_mlp
 torch.manual_seed(42)
-train_raw, val_raw = train_mlp(
+
+train_raw, val_raw, ber_raw = train_mlp(
     model_raw,
     X_train.float(),
     y_train,
@@ -131,7 +106,8 @@ train_raw, val_raw = train_mlp(
 )
 
 torch.manual_seed(42)
-train_norm, val_norm = train_mlp(
+
+train_norm, val_norm, ber_norm = train_mlp(
     model_norm,
     X_train_norm,
     y_train,
@@ -144,4 +120,30 @@ plot_normalization_comparison(
     train_raw, val_raw,
     train_norm, val_norm,
     ffe_mse=0.16111022233963013
+)
+
+#metrics for models
+model_raw.eval()
+model_norm.eval()
+
+with torch.no_grad():
+    y_pred_raw = model_raw(X_val.float())
+    y_pred_norm = model_norm(X_val_norm)
+
+print("\nRaw MLP Validation Results")
+print("MSE:", calculate_mse(y_val, y_pred_raw))
+print("SER:", calculate_ser(y_val, y_pred_raw))
+print("BER:", calculate_ber(y_val, y_pred_raw))
+
+print("\nNormalized MLP Validation Results")
+print("MSE:", calculate_mse(y_val, y_pred_norm))
+print("SER:", calculate_ser(y_val, y_pred_norm))
+print("BER:", calculate_ber(y_val, y_pred_norm))
+
+from src.plotting import plot_ber_comparison
+
+plot_ber_comparison(
+    ber_raw,
+    ber_norm,
+    ffe_ber=calculate_ber(y_val, y_pred)
 )

@@ -169,3 +169,31 @@ def plot_normalization_comparison(
     plt.grid()
     plt.tight_layout()
     plt.show()
+
+def plot_ber_comparison(ber_raw, ber_norm, ffe_ber):
+
+    epochs = range(1, len(ber_raw) + 1)
+
+    plt.figure(figsize=(10, 6))
+
+    plt.plot(epochs, ber_raw,
+             color="red",
+             label="Raw MLP")
+
+    plt.plot(epochs, ber_norm,
+             color="blue",
+             label="Normalized MLP")
+
+    plt.axhline(ffe_ber,
+                color="black",
+                linestyle=":",
+                label="9-tap FFE")
+
+    plt.xlabel("Epoch")
+    plt.ylabel("Validation BER")
+    plt.title("Bit Error Rate During MLP Training")
+
+    plt.legend()
+    plt.grid()
+    plt.tight_layout()
+    plt.show()
