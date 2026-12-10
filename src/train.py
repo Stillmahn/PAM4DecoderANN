@@ -3,6 +3,7 @@ import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 import config
 from src.metrics import calculate_ber
+from copy import deepcopy
 
 def train_mlp(model, X_train, y_train, X_val, y_val):
 
@@ -28,6 +29,10 @@ def train_mlp(model, X_train, y_train, X_val, y_val):
     train_history = []
     val_history = []
     ber_history = []
+    best_ber = float("inf")
+    best_mse = float("inf")
+    best_epoch = 0
+    best_state = None
     for epoch in range(config.MAX_EPOCHS):
         model.train()
         for X_batch, y_batch in train_loader: #repeat for every batch in epocs
@@ -55,5 +60,20 @@ def train_mlp(model, X_train, y_train, X_val, y_val):
             f"Validation MSE = {val_loss:.6f}"
             f"Validation BER = {val_ber:.6f}"
         )
+        #find best ber to save that epoch's model params for final model
+        if val_ber < best_ber or (
+                val_ber == best_ber and val_loss < best_mse
+        ):
+            best_ber = val_ber
+            best_mse = val_loss
+            best_epoch = epoch + 1
 
+            best_state = deepcopy(model.state_dict())
+    model.load_state_dict(best_state)
+    model.eval()
+
+    print("\nBest model selected:")
+    print("Epoch:", best_epoch)
+    print("Validation MSE:", best_mse)
+    print("Validation BER:", best_ber)
     return train_history, val_history, ber_history
