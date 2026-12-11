@@ -5,18 +5,20 @@ import config
 #class that the NN will init as
 class MLP(nn.Module):
 
-    def __init__(self):
+    def __init__(self, n_hidden=None):
         super().__init__()
+        if n_hidden is None:
+            n_hidden = config.N_HIDDEN
         #hidden layer N inputs and N hidden neurons
         self.hidden = nn.Linear(
             config.N_INPUT,
-            config.N_HIDDEN
+            n_hidden
         )
         #tanh activations
         self.activation = nn.Tanh()
         #N hiddens connected to 1 output
         self.output = nn.Linear(
-            config.N_HIDDEN,
+            n_hidden,
             config.N_OUTPUT
         )
     #feedforward

@@ -89,13 +89,13 @@ X_test_norm = ((X_test - mean) / std).float()
 
 #comparing between normalized and original
 
-torch.manual_seed(42)
+torch.manual_seed(config.MLP_SEED)
 model_raw = MLP()
-torch.manual_seed(42)
+torch.manual_seed(config.MLP_SEED)
 model_norm = MLP()
 #TRAIN BOTH
 from src.train import train_mlp
-torch.manual_seed(42)
+torch.manual_seed(config.MLP_SEED)
 
 train_raw, val_raw, ber_raw = train_mlp(
     model_raw,
@@ -105,7 +105,7 @@ train_raw, val_raw, ber_raw = train_mlp(
     y_val
 )
 
-torch.manual_seed(42)
+torch.manual_seed(config.MLP_SEED)
 
 train_norm, val_norm, ber_norm = train_mlp(
     model_norm,
@@ -119,7 +119,7 @@ from src.plotting import plot_normalization_comparison
 plot_normalization_comparison(
     train_raw, val_raw,
     train_norm, val_norm,
-    ffe_mse=0.16111022233963013
+    ffe_mse=calculate_mse(y_val, y_pred)
 )
 
 #metrics for models
@@ -146,4 +146,11 @@ plot_ber_comparison(
     ber_raw,
     ber_norm,
     ffe_ber=calculate_ber(y_val, y_pred)
+)
+
+from experiments.hidden_neurons import compare_hidden_neurons
+
+compare_hidden_neurons(
+    X_train, y_train, X_val, y_val, weights, bias, y_pred,
+    reuse_mlp=(model_raw, train_raw, val_raw, ber_raw)
 )
