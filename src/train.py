@@ -2,10 +2,10 @@ import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 import config
-from src.metrics import calculate_ber
+from src.metrics import LCD_LEVELS, calculate_ber
 from copy import deepcopy
 
-def train_mlp(model, X_train, y_train, X_val, y_val):
+def train_mlp(model, X_train, y_train, X_val, y_val, levels=LCD_LEVELS):
 
     #ensure that the targets have the same dimensions as the MLP outputs
     y_train = y_train.float().reshape(-1, 1)
@@ -50,7 +50,7 @@ def train_mlp(model, X_train, y_train, X_val, y_val):
             val_pred = model(X_val)#try model with validation set
             train_loss = criterion(train_pred, y_train).item() #MSE of trianing data
             val_loss = criterion(val_pred, y_val).item() #MSE of validation data
-            val_ber = calculate_ber(y_val, val_pred)
+            val_ber = calculate_ber(y_val, val_pred, levels)
         train_history.append(train_loss)
         val_history.append(val_loss)
         ber_history.append(val_ber)

@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a5275455-bcb8-4338-907c-305d475882d8" name="Changes" comment="pick best epoch after training">
+    <list default="true" id="a5275455-bcb8-4338-907c-305d475882d8" name="Changes" comment="compare hidden neuron performances">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/dataset.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/dataset.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/metrics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/metrics.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/mlp.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/mlp.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/plotting.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/plotting.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/train.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,23 +43,23 @@
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.047558274060204" />
-      <entry key="MS500" value="2.327028328634499" />
-      <entry key="S2" value="5.139599275638661" />
-      <entry key="S5" value="6.610575904332902" />
-      <entry key="S10" value="7.254870045800579" />
-      <entry key="S30" value="7.739501479428355" />
-      <entry key="S60" value="7.929530123474785" />
-      <entry key="M2" value="9.19967820746142" />
-      <entry key="M5" value="16.007429612141934" />
-      <entry key="M10" value="22.95855363015307" />
-      <entry key="M15" value="26.429770778617453" />
-      <entry key="M30" value="30.712807198564583" />
-      <entry key="H1" value="33.21719779533603" />
-      <entry key="H2" value="34.62690604378642" />
-      <entry key="H4" value="38.54040845491866" />
-      <entry key="D1" value="172.9660536733687" />
-      <entry key="W1" value="382.7983662960656" />
+      <entry key="MS100" value="1.0166474636027594" />
+      <entry key="MS500" value="1.703424443891258" />
+      <entry key="S2" value="2.5323415018438045" />
+      <entry key="S5" value="2.797134329384404" />
+      <entry key="S10" value="2.8957248314943076" />
+      <entry key="S30" value="2.9645892774525606" />
+      <entry key="S60" value="2.982211908011707" />
+      <entry key="M2" value="2.9922115187608513" />
+      <entry key="M5" value="3.2437311919640397" />
+      <entry key="M10" value="4.490096526574181" />
+      <entry key="M15" value="5.714647010979692" />
+      <entry key="M30" value="7.94334374145908" />
+      <entry key="H1" value="9.670429771035403" />
+      <entry key="H2" value="10.840436408599462" />
+      <entry key="H4" value="13.341447568869617" />
+      <entry key="D1" value="117.44397021381275" />
+      <entry key="W1" value="368.7061665738655" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -67,34 +70,34 @@
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
       <entry key="M2" value="0.0" />
-      <entry key="M5" value="5.230812783351966E-183" />
-      <entry key="M10" value="1.2512634305552574E-91" />
-      <entry key="M15" value="3.6146447734330225E-61" />
-      <entry key="M30" value="1.0684567851056689E-30" />
-      <entry key="H1" value="1.9349232837607903E-15" />
-      <entry key="H2" value="8.579870868521982E-8" />
-      <entry key="H4" value="5.85793853286901E-4" />
-      <entry key="D1" value="1.0447082572019486" />
-      <entry key="W1" value="3.9864547934224697" />
+      <entry key="M5" value="8.880865917780215E-245" />
+      <entry key="M10" value="1.630391191977137E-122" />
+      <entry key="M15" value="9.290255740613145E-82" />
+      <entry key="M30" value="5.416739923960996E-41" />
+      <entry key="H1" value="1.3776987427944474E-20" />
+      <entry key="H2" value="2.2894228193248839E-10" />
+      <entry key="H4" value="3.025989649585145E-5" />
+      <entry key="D1" value="0.6375517839371894" />
+      <entry key="W1" value="3.714898104996294" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.4881893440772271" />
-      <entry key="MS500" value="2.170969979501994" />
-      <entry key="S2" value="5.094797653356687" />
-      <entry key="S5" value="6.591663731293469" />
-      <entry key="S10" value="7.245201682181416" />
-      <entry key="S30" value="7.736225802476958" />
-      <entry key="S60" value="7.927880280756926" />
-      <entry key="M2" value="9.198805099026151" />
-      <entry key="M5" value="16.00698075107272" />
-      <entry key="M10" value="22.95827970786688" />
-      <entry key="M15" value="26.429571874697384" />
-      <entry key="M30" value="30.71269776071134" />
-      <entry key="H1" value="33.217140170520665" />
-      <entry key="H2" value="34.62687622670833" />
-      <entry key="H4" value="38.540970412747264" />
-      <entry key="D1" value="174.01061876895452" />
-      <entry key="W1" value="386.7847440180262" />
+      <entry key="MS100" value="0.017723616796854788" />
+      <entry key="MS500" value="0.8749942631957014" />
+      <entry key="S2" value="2.1725827768995303" />
+      <entry key="S5" value="2.6335282436315497" />
+      <entry key="S10" value="2.810229467267468" />
+      <entry key="S30" value="2.935228351127468" />
+      <entry key="S60" value="2.9674209032453467" />
+      <entry key="M2" value="2.984788130651799" />
+      <entry key="M5" value="3.240751528565922" />
+      <entry key="M10" value="4.488596472212972" />
+      <entry key="M15" value="5.713640756308221" />
+      <entry key="M30" value="7.942835055273871" />
+      <entry key="H1" value="9.670173290615278" />
+      <entry key="H2" value="10.84030742400137" />
+      <entry key="H4" value="13.341411959302157" />
+      <entry key="D1" value="118.08142383019931" />
+      <entry key="W1" value="372.4209913138483" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -127,7 +130,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+    "settings.editor.selected.configurable": "preferences.keymap"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -145,7 +148,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796677377476</updated>
-      <workItem from="1796677378488" duration="33689000" />
+      <workItem from="1796677378488" duration="49429000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -251,7 +254,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796939209837</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="compare hidden neuron performances">
+      <option name="closed" value="true" />
+      <created>1796999215037</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1796999215037</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -294,11 +305,12 @@
     <MESSAGE value="AI plotting disclaimer, and training" />
     <MESSAGE value="BER at each epoch graph" />
     <MESSAGE value="pick best epoch after training" />
-    <option name="LAST_COMMIT_MESSAGE" value="pick best epoch after training" />
+    <MESSAGE value="compare hidden neuron performances" />
+    <option name="LAST_COMMIT_MESSAGE" value="compare hidden neuron performances" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/PAM4DecoderANN$plotting.coverage" NAME="plotting Coverage Results" MODIFIED="1796757579539" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
     <SUITE FILE_PATH="coverage/PAM4DecoderANN$train.coverage" NAME="train Coverage Results" MODIFIED="1796938787693" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
-    <SUITE FILE_PATH="coverage/PAM4DecoderANN$main.coverage" NAME="main Coverage Results" MODIFIED="1796998385648" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PAM4DecoderANN$main.coverage" NAME="main Coverage Results" MODIFIED="1797110182014" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

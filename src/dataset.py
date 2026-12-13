@@ -2,15 +2,17 @@ from IMDD import IMDDModel, LCDParams, SSMFParams
 import config
 
 def generate_dataset(n_symbols, seed, noise_power_db=config.NOISE_POWER_DB,
-                     channel="LCD"):
+                     channel="LCD", n_taps=None):
     """Generate received windows and transmitted symbols for LCD or SSMF."""
     params_class = {"LCD": LCDParams, "SSMF": SSMFParams}.get(channel.upper())
     if params_class is None:
         raise ValueError(f"Unknown channel {channel!r}. Use LCD or SSMF.")
 
+    if n_taps is None:
+        n_taps = config.N_TAPS
     params = params_class(
         N=n_symbols,
-        n_taps=config.N_TAPS,
+        n_taps=n_taps,
         noise_power_db=noise_power_db
     )
     #this is the optical link

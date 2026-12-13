@@ -150,7 +150,26 @@ plot_ber_comparison(
 
 from experiments.hidden_neurons import compare_hidden_neurons
 
-compare_hidden_neurons(
+best_tanh = compare_hidden_neurons(
     X_train, y_train, X_val, y_val, weights, bias, y_pred,
-    reuse_mlp=(model_raw, train_raw, val_raw, ber_raw)
+    reuse_mlp=(model_raw, train_raw, val_raw, ber_raw),
+    return_best_mlp=True
 )
+
+from experiments.activation_functions import compare_activation_functions
+
+compare_activation_functions(
+    X_train, y_train, X_val, y_val, weights, bias, y_pred, best_tanh
+)
+
+from experiments.input_window_size import compare_input_window_sizes
+
+compare_input_window_sizes()
+
+from experiments.noise_power import compare_noise_powers
+
+compare_noise_powers()
+
+from experiments.channel_comparison import compare_channels
+
+compare_channels()
